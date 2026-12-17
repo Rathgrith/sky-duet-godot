@@ -1,0 +1,11 @@
+.DS_Store
+.godot/
+build/
+review/
+*.vrm
+*.log
+*.tmp
+*.pck
+*.zip
+*.tar.gz
+.env*

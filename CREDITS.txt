@@ -1,0 +1,128 @@
+东方云隙战线  /  SKY DUET
+Godot 1.0.36  ·  公开试玩版  /  Public demo
+
+原作：東方Project / 上海アリス幻樂団
+免费、非营利的个人同人游戏。原作角色与乐曲归原权利人所有。
+An unofficial, free, noncommercial Touhou Project fan game.
+Original characters and music by ZUN / Team Shanghai Alice.
+https://touhou-project.news/guideline/
+
+美术与角色  /  Art and characters
+
+灵梦、魔理沙的立绘参考作者提供的同人画稿绘制。立绘与部分通话头像使用
+OpenAI 图像生成工具制作。场景、队徽、涂装、飞行动作和战斗特效由本项目制作。
+Reimu and Marisa’s illustrations draw on the creator’s fan art. The illustrations
+and some radio portraits were made with OpenAI image generation tools.
+Scenery, insignia, liveries, flight animations and effects were created for the game.
+
+角色基础模型、骨骼和贴图  /  Base meshes, rigs and textures
+pixiv Inc.  ·  VRoid Studio β  ·  CC0 1.0
+β Ver AvatarSample_2  (Vivi)            https://vroid.pixiv.help/hc/en-us/articles/360014900273
+β Ver AvatarSample_4  (Victoria Rubin)  https://vroid.pixiv.help/hc/en-us/articles/360014900233
+https://creativecommons.org/publicdomain/zero/1.0/
+https://github.com/madjin/vrm-samples/tree/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/beta
+两套样例转为 GLB，调整了骨骼、材质和配色。CC0 仅适用于原样例。
+Both samples were converted to GLB and adapted for animation, materials and
+recoloring. Their CC0 dedication covers the original samples only.
+
+部分预览图中的角色模型  /  Character models shown in some preview images
+3Dモデル制作：シロ3DCG（AIツール使用）
+博麗霊夢      https://booth.pm/ja/items/9200470
+霧雨魔理沙    https://booth.pm/ja/items/9199125
+模型限个人非营利用途，须署名，禁止再分发原版和修改版。公开版仅保留预览图。
+The preview models require credit and are for personal, noncommercial use only.
+Redistribution of the original or modified models is prohibited. This release
+includes rendered previews only and contains no model data from シロ3DCG.
+
+战机  /  Aircraft
+
+Creative Commons Attribution 4.0 International  ·  https://creativecommons.org/licenses/by/4.0/
+Sukhoi Su-35 Flanker-E  /  andertan
+https://sketchfab.com/3d-models/sukhoi-su-35-flanker-e-35-c98cf9b3b3e04017a04732798a31888a
+Boeing F/A-18E/F Super Hornet  /  andertan
+https://sketchfab.com/3d-models/boeing-fa-18ef-super-hornet-f71e9fea01e24fea9b1b380161d21d38
+F14 (F-14 Tomcat)  /  manilov.ap
+https://sketchfab.com/3d-models/f14-af915a32b088402f8b22e31f93af09af
+Dassault Rafale  /  quick_loop
+https://sketchfab.com/3d-models/dassault-rafale-d8bbfb0970ca4128b73e7e5364828fd3
+F-22 Raptor  /  Aleksander Kähler
+https://sketchfab.com/3d-models/f22-raptor-e765eb495f0546d7a94fcf48db53ee3b
+Su-57  /  apirozkov1988
+https://sketchfab.com/3d-models/su-57-8da1373b1fb248b6aa130725ebfed687
+
+获取途径  /  Sources
+Motion Mistry    https://motionmistry.pk/3d-models/
+Objaverse 1.0    https://objaverse.allenai.org/
+调整了格式、坐标、比例、材质、贴图、部件可见性、灯光和尾迹。F-14 加入变后掠翼
+动画，F-22 和 Su-57 另做网格精简和涂装。原作者未参与或背书本作。
+Changes include conversion, axis and scale corrections, material and texture
+optimization, part visibility, lights and trails. Added F-14 wing sweep and
+simplified and repainted the F-22 and Su-57. No endorsement is implied.
+
+音乐  /  Music
+
+原曲  /  Composition    ZUN（上海アリス幻樂団）
+MIDI 同人编谱  /  MIDI transcriptions    上海アリス幻樂団＆りょーや
+https://ryoya1295.web.fc2.com/midi.html
+https://ryoya1295.exblog.jp/32311902/
+
+标题与返航  /  Title and return    テーマ・オブ・イースタンストーリー  61
+01  云上截击  /  Cloud Intercept   春の湊に                        69
+02  群山总攻  /  Valley Offensive  神々が恋した幻想郷               21
+03  极夜渡航  /  Polar Crossing    凍り付いた永遠の都               81
+04  日蚀追猎  /  Eclipse Run       ヴォヤージュ1969                 85
+自由试飞    /  Free flight         旧地獄街道を行く                 65
+护航        /  Escort              明日ハレの日、ケの昨日           23
+
+数字对应编谱目录。参考旋律、和声与贝斯线，重新编排吉他、鼓、伴奏与分段。
+游戏仅收录重新制作的配乐，不含原作录音或源 MIDI。
+Numbers refer to the transcription catalogue. Guitar, drums, accompaniment
+and transitions were rearranged around the transcribed melodies, harmonies
+and bass lines. No original game recordings or source MIDI files are included.
+
+乐器与音效  /  Instruments and effects
+
+FluidR3 GM  /  Frank Wen  ·  gleitz/midi-js-soundfonts  ·  CC BY 3.0 US
+https://github.com/gleitz/midi-js-soundfonts
+https://creativecommons.org/licenses/by/3.0/us/
+电吉他、贝斯、钢琴、弦乐与长笛采样经剪辑、调音和混音。
+Guitar, bass, piano, string and flute samples were edited, tuned and mixed.
+
+Drum samples provided by DrumGizmo.org
+MuldjordKit  /  Lars Muldjord and the DrumGizmo team  ·  CC BY 4.0
+SFZ conversion by kinwie. Stereo editing and conversion by Intuzu for Audizer.
+https://audizer.com/free-drum-kits/muldjord-kit/
+https://drumgizmo.org/wiki/doku.php?id=kits:muldjordkit
+https://creativecommons.org/licenses/by/4.0/
+鼓组经编排、均衡、压缩与混音。  /  Drums were arranged, equalized, compressed and mixed.
+
+Explosion  /  SlapAlert  ·  CC0 1.0
+https://slapalert.com/sounds/explosion
+https://slapalert.com/assets/sounds/explosion.8370e8ff.wav
+https://creativecommons.org/publicdomain/zero/1.0/
+截取前 1.36 秒，滤波、重采样后与合成音效混合。
+The first 1.36 seconds were filtered, resampled and layered with synthetic effects.
+
+无线电  /  Radio
+
+375 段日语合成对白和喊声，配中文字幕。各角色分别调整语速、音高和音色，
+加入无线电滤波和静噪声。语音在本地播放。
+375 Japanese synthetic voice lines with Chinese subtitles. Each voice was
+adjusted for timing, pitch and timbre, then mixed with radio filtering and
+squelch. Playback is offline.
+Microsoft Edge  ·  ja-JP-KeitaNeural  /  ja-JP-NanamiNeural
+edge-tts  ·  https://github.com/rany2/edge-tts
+
+引擎与字体  /  Engine and fonts
+
+Godot Engine 4.5.1  ·  MIT  ·  https://godotengine.org/license/
+Godot-LICENSE.txt  /  Godot-COPYRIGHT.txt
+Ma Shan Zheng  ·  Copyright 2018 The Ma Shan Zheng Project Authors
+https://github.com/googlefonts/mashanzheng
+Noto Sans SC  ·  Copyright 2014–2021 Adobe  ·  Reserved Font Name “Source”
+https://github.com/notofonts/noto-cjk
+SIL Open Font License 1.1  ·  Ma-Shan-Zheng.txt  /  OFL.txt
+
+各素材按各自许可使用。引擎和字体许可全文随安装包附于 Notices 目录。
+Each asset retains its own terms. The Notices folder in the desktop releases
+contains the full engine and font license texts.

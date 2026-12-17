@@ -1,0 +1,42 @@
+shader_type spatial;
+render_mode unshaded, cull_disabled, depth_draw_never;
+varying vec4 ribbon;
+varying float depthFade;
+void vertex(){
+   vec4 strip=vec4(UV,UV2);
+   vec4 p=MODELVIEW_MATRIX*vec4(VERTEX,1.);
+   vec3 d=mat3(MODELVIEW_MATRIX)*NORMAL;
+   vec2 dir=d.xy*(-p.z)+p.xy*d.z;
+   vec2 axis=vec2(-dir.y,dir.x)/max(.00001,length(dir));
+   p.xy+=axis*strip.x*strip.w;
+   vec4 body=MODELVIEW_MATRIX*vec4(0.,0.,0.,1.);
+   vec2 gap=(p.xy*body.z/max(.3,-p.z)+body.xy)*vec2(1.8,1.);
+   float cover=smoothstep(.59,1.36,length(gap));
+   float above=smoothstep(.13,.72,-gap.y)*(1.-smoothstep(.61,2.1,abs(gap.x)));
+   depthFade=smoothstep(1.45,3.8,-p.z)*mix(.046,1.,cover)*(1.-.79*above);
+   POSITION=PROJECTION_MATRIX*p;
+   ribbon=strip;
+ } uniform float moment; uniform float star; uniform float gain;
+ void fragment(){
+  float x=ribbon.x,u=ribbon.y,j=ribbon.z;
+  float tick=moment*6.6-u*15.+j*1.82;
+  float body=abs(x),wave=.48*sin(tick*.69+.4)*sin(u*3.14);
+  float edge=abs(x-.59*cos(.58*tick+1.53));
+  float fiber=abs(x+wave);
+  float pulse=.5+.5*sin(tick*1.91+2.*x);
+  float w=clamp(fwidth(x)*.61,.026,.42);
+  float line=1.-smoothstep(.018,.03+w,edge);
+  float center=1.-smoothstep(.019,.053+w,abs(x-wave*.52));
+  float fringe=(1.-smoothstep(.01,.03+w,fiber))*.78;
+  float tail=1.-smoothstep(.10,1.,u);
+  vec3 coral=mix(vec3(.82,.001,.038),vec3(1.14,.022,.133),pulse);
+  vec3 honey=mix(vec3(1.52,.254,.007),vec3(2.16,.87,.035),pulse);
+  vec3 blue=mix(vec3(.012,.56,1.12),vec3(.032,1.39,1.73),pulse);
+  vec3 tone=mix(coral,j>1.5?honey:mix(honey,blue,smoothstep(.04,.47,u+.17*x)),star);
+  vec3 thread=mix(vec3(2.3,1.17,.35),vec3(2.45,2.08,1.29),pulse);
+  vec3 light=mix(tone,thread,line*.83+fringe*.4);
+  light=mix(light,vec3(3.,2.42,1.73),center);
+  float base=(.80+.2*pulse)*exp(-5.*x*x);
+  float alpha=base*.74+(.1+.23*pulse)*line+.47*center+.27*fringe;
+  ALBEDO=light; ALPHA=clamp(alpha,0.,1.)*depthFade*tail*gain;
+ }

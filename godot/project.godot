@@ -1,0 +1,32 @@
+config_version=5
+
+[application]
+config/name="Sky Duet"
+config/version="1.0.36-native"
+config/features=PackedStringArray("4.5", "Mobile")
+config/icon="res://assets/ui/icon.png"
+run/main_scene="res://main.tscn"
+boot_splash/bg_color=Color(0.012, 0.04, 0.088, 1)
+boot_splash/show_image=false
+
+[display]
+window/size/viewport_width=1600
+window/size/viewport_height=900
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/dpi/allow_hidpi=true
+
+[physics]
+common/physics_ticks_per_second=60
+
+[rendering]
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+anti_aliasing/quality/msaa_3d=0
+textures/default_filters/use_nearest_mipmap_filter=false
+lights_and_shadows/directional_shadow/size=2048
+environment/defaults/default_clear_color=Color(0.25, 0.51, 0.84, 1)
+textures/vram_compression/import_etc2_astc=true
+textures/vram_compression/import_s3tc_bptc=true
