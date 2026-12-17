@@ -2,7 +2,6 @@ extends Node3D
 ## Stage history is visual only. The two prisms share the pilot's live
 ## skeleton. They cannot become contacts or participate in collisions.
 const Edge=preload("res://magic/trophies/aurora/edge.gd")
-const Shell=preload("res://magic/trophies/aurora/reflection.gdshader")
 const Fan=preload("res://magic/trophies/aurora/pleat.gdshader")
 const Blade=preload("res://magic/trophies/aurora/blade.gdshader")
 const Chimes=[
@@ -14,8 +13,6 @@ const TONES:=[Color(.033,.71,1.23),Color(.59,.33,1.4),Color(.19,1.07,.8)]
 const MOON:=Color(1.35,.85,.36)
 var doubles:Array[Node3D]=[]
 var fans:Array[MeshInstance3D]=[]
-var actors:Array[ShaderMaterial]=[]
-var props:Array[Node3D]=[]
 var waves:Array[MeshInstance3D]=[]
 var voices:Array[AudioStreamPlayer]=[]
 var sound:WeakRef
@@ -99,13 +96,9 @@ func _build(pilot):
 		var echo:=Node3D.new()
 		add_child(echo)
 		doubles.append(echo)
-		var color:=_surface(Shell,i)
-		actors.append(color)
 		var reflection:Sprite3D=pilot.body.get_node("FlightArt").duplicate()
 		reflection.modulate=Color(.44,.94,1.,.68)
 		echo.add_child(reflection)
-		props.append(Node3D.new())
-		echo.add_child(props.back())
 		var fan:=_instance(self,paper,_surface(Fan,i))
 		fan.custom_aabb=AABB(Vector3.ONE*-1.35,Vector3.ONE*2.7)
 		fans.append(fan)
@@ -137,12 +130,12 @@ func _reflection(g,fan,i:int):
 	var t:float=age*(.28 if calm else 1.)
 	var pose:=side*Basis.from_euler(Vector3(-.08*fire,-hand*(.19+.3*fire),-.13*hand+fan.tilt*.22))
 	echo.global_transform=Transform3D(pose,p)
-	if props:props[i].transform=g.pilot.broom.transform
+	var image:=echo.get_child(0) as Sprite3D
+	image.modulate=Color(TONES[i],fade*(.58 if calm else .76))
 	var back:Vector3=side.x*hand*.24+side.y*.11+side.z*.16
 	var open:=clampf(opening*(.62+.33*fan.power+.16*fire),.0,1.)
 	fold.global_transform=Transform3D(side*Basis(Vector3.BACK,fan.tilt*.44+hand*(.19+.37*fire)),p+back)
 	var cue:=Vector4(t,fade*(.84 if calm else 1.),fire,hand)
-	actors[i].set_shader_parameter("cue",cue)
 	cue.z=open
 	fold.material_override.set_shader_parameter("cue",cue)
 	var glow:=Color(TONES[i],fade*.56)

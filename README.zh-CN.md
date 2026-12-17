@@ -6,7 +6,9 @@
 
 **这是用来验证玩法的工作版本（working copy）。** 做到这里就先告一段落，暂无继续深入开发的计划。游戏使用中文界面和字幕，日语无线电为合成语音。
 
-![实机飞行画面](desktop/flight.png)
+[![实机飞行画面](desktop/flight.png)](https://github.com/Rathgrith/sky-duet-godot/releases/download/v1.0.36/SkyDuet-Expert.mp4)
+
+[专家操控实机演示](https://github.com/Rathgrith/sky-duet-godot/releases/download/v1.0.36/SkyDuet-Expert.mp4) · 47 秒，1080p60，含游戏原声。脚本发送键盘输入，按原速完成朱雀穿环、黑冠断翼与极夜俯冲。
 
 ## 离线试玩
 

@@ -6,7 +6,9 @@ A free, unofficial Touhou Project fan game. Fly four missions with Reimu or Mari
 
 **Working copy.** I made this to try out a combat system. I have no plans for further development. The menus and subtitles are in Chinese, with synthesized Japanese radio voices.
 
-![Sky Duet in flight](desktop/flight.png)
+[![Sky Duet in flight](desktop/flight.png)](https://github.com/Rathgrith/sky-duet-godot/releases/download/v1.0.36/SkyDuet-Expert.mp4)
+
+[Expert flight demo](https://github.com/Rathgrith/sky-duet-godot/releases/download/v1.0.36/SkyDuet-Expert.mp4) · 47 seconds, 1080p60 with game audio. Scripted keyboard inputs fly three drills at normal speed, from the fire ring to a cockpit dive over the ice.
 
 ## Play offline
 
