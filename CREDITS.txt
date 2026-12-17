@@ -1,5 +1,5 @@
 东方云隙战线  /  SKY DUET
-Godot 1.0.36  ·  公开试玩版  /  Public demo
+Godot 1.0.37  ·  公开试玩版  /  Public demo
 
 原作：東方Project / 上海アリス幻樂団
 免费、非营利的个人同人游戏。原作角色与乐曲归原权利人所有。
@@ -25,14 +25,12 @@ https://github.com/madjin/vrm-samples/tree/e16eb187100149a315ad92c3c9968f1d5baa6
 Both samples were converted to GLB and adapted for animation, materials and
 recoloring. Their CC0 dedication covers the original samples only.
 
-部分预览图中的角色模型  /  Character models shown in some preview images
+游戏与演示中的搭档模型  /  Partner models in the game and video
 3Dモデル制作：シロ3DCG（AIツール使用）
 博麗霊夢      https://booth.pm/ja/items/9200470
 霧雨魔理沙    https://booth.pm/ja/items/9199125
-模型限个人非营利用途，须署名，禁止再分发原版和修改版。公开版仅保留预览图。
-The preview models require credit and are for personal, noncommercial use only.
-Redistribution of the original or modified models is prohibited. This release
-includes rendered previews only and contains no model data from シロ3DCG.
+模型仅用于游戏，请勿提取或另行分发。
+Please do not extract or redistribute the character models.
 
 战机  /  Aircraft
 

@@ -55,7 +55,7 @@ icon=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIconFile' "$app/Contents/Info.
 cmp desktop/icons/icon.icns "$app/Contents/Resources/$icon"
 codesign --force --sign - --timestamp=none "$app"
 codesign --verify --deep --strict "$app"
-(cd "$stage" && zip -1qr -y SkyDuet-macOS-universal.zip SkyDuet.app)
+(cd "$stage" && zip -X -1qr -y SkyDuet-macOS-universal.zip SkyDuet.app)
 
 for target in Windows-x64 Linux-x64 Linux-arm64; do
   dir=SkyDuet-$target
@@ -86,13 +86,28 @@ with open(sys.argv[1], "rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_R
 if pending:
     raise SystemExit("Missing Windows application icon sizes: " + str(sorted(pending)))
 PY
-    (cd "$stage" && zip -1qr "$dir.zip" "$dir")
+    (cd "$stage" && zip -X -1qr "$dir.zip" "$dir")
   else
     chmod +x "$stage/$dir/$exe"
     cp desktop/icons/icon.png "$stage/$dir/SkyDuet.png"
     if [[ "$target" == Linux-arm64 ]]; then arch=aarch64; else arch=x86-64; fi
     file "$stage/$dir/$exe" | grep -q "ELF 64-bit.*$arch"
-    (cd "$stage" && tar -cf - "$dir" | gzip -1 > "$dir.tar.gz")
+    # Preserve executable modes without the build machine's ownership or xattrs.
+    python3 - "$stage/$dir" <<'PY'
+import tarfile
+from pathlib import Path
+import sys
+
+def public_entry(info):
+    info.uid = info.gid = 0
+    info.uname = info.gname = ""
+    info.pax_headers = {}
+    return info
+
+folder = Path(sys.argv[1])
+with tarfile.open(str(folder) + ".tar.gz", "w:gz", format=tarfile.USTAR_FORMAT, compresslevel=1) as archive:
+    archive.add(folder, arcname=folder.name, filter=public_entry)
+PY
   fi
   # The archive is complete. Release the uncompressed temporary export
   # before allocating another copy of the same game on a small disk.

@@ -131,7 +131,10 @@ func _spawn(g,role:String,start:Vector3,goal:Vector3,id:int,side:int):
 	u.raider=bird
 	u.aux=not bird and not ace
 	u.radius=27. if ace else 31.
-	u.hp=[920.,1360.,1670.][g.host.difficulty] if ace else 172. if bird else 157.
+	u.hp=172. if bird else 157.
+	if ace:
+		var hulls:=[920.,1360.,1670.] if g.host.intel.flight.active else [1180.,1820.,2220.]
+		u.hp=hulls[g.host.difficulty]
 	u.guard=([325.,460.,575.][g.host.difficulty]-thefts*60.) if ace else 0.
 	u.health=u.hp
 	u.armor=u.guard

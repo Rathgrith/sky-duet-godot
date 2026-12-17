@@ -124,6 +124,11 @@ func closest_friend(u):
 			distance = d
 	return who
 
+# Air-to-air rails and evasive AI must agree on which contacts have a
+# full flight model. In the valley only the two aces use that model.
+func tracked_aircraft(u)->bool:
+	return u.air and not u.motion.is_empty() and (mission in [0,3,4] or mission==1 and u.kind=="GUARD")
+
 func launch_shot(start:Vector3,direction:Vector3,who,kind,side,power):
 	var s = Shot.new()
 	s.p = start
@@ -143,7 +148,7 @@ func launch_shot(start:Vector3,direction:Vector3,who,kind,side,power):
 		s.v = direction.normalized()*(410 if side!=2 else 320)
 		s.left = 8 if side!=2 else 9
 		if side==0 and who and who.air and not who.friend:
-			if mission in [0,3,4] and who.motion:
+			if tracked_aircraft(who):
 				s.special_id=host.plane if kind=="SP" else -1
 				s.arcade_speed=2200. if s.special_id==2 else 1830. if s.special_id==3 else 1585.
 				s.left=4.86
@@ -171,7 +176,7 @@ func shoot_missile(u,kind="MSL",power=88):
 	if kind=="SP":
 		Signature.enqueue(self,[u])
 		return
-	if mission in [0,3,4] and u.motion and kind=="MSL":
+	if kind=="MSL" and tracked_aircraft(u):
 		start=pos+hero.basis*Vector3(3.99*side,-.56,-.89)
 		dir=hero.basis*Vector3(.11*side,-.057,-1.)
 	launch_shot(start,dir,u,kind,0,power)
@@ -553,7 +558,9 @@ func projectile_tick(dt):
 				else:s.left=0.
 			else:
 				var agility = 1.85 if s.side==2 else 3.2
-				if live and s.age>.18 and old.dot(goal)<.14: s.cold = 1
+				var standard:bool=s.side==0 and s.kind=="MSL"
+				if standard:agility=lerpf(2.3,1.54,smoothstep(.22,.84,s.age))
+				if live and s.age>.18 and old.dot(goal)<(.67 if standard else .14): s.cold = 1
 				if live and not player_hit and s.who.alert>0 and distance<600 and s.kind=="MSL": agility = .36
 				if s.cold==0:
 					var correction = old.cross(goal)

@@ -1,6 +1,7 @@
 extends RefCounted
 ## Crystal familiars are solid, bank with the airplane and run on sortie
 ## time. Only the luminous edges and trails use the shared particle batches.
+const Tracking=preload("res://magic/options/tracking.gd")
 const ICE=[Color("28dcff"),Color("708aff"),Color("59ffdb")]
 const SUN=[Color("ff743a"),Color("ffbe28"),Color("ff459b"),Color("ff9138")]
 var mode:=0
@@ -217,11 +218,18 @@ func _bits(g,dt:float):
 		g.fx._sprite(1,q,1.36*size,tint,3.,1.)
 		if bit.from.distance_to(q)<90.:g.fx.streak(bit.from,q,.38,tint)
 		bit.from=q
-		# A visible lead-in commits the shot. Close crossers and turns
-		# can slip the final line. The next wave can find that same unit.
+		# Each pulse takes a fresh mark. A bit can still swivel toward
+		# a distant crossing, but loses sideways lead on a close pass.
 		var beat:float=.46+bit.wave*.68
 		if live and bit.wave<3 and time>=beat-.235 and bit.mark==null:
-			bit.mark=desired+u.vel*.095
+			var offset:=desired-source
+			var loss:=Tracking.loss(u,g.front,offset,.23)
+			var drift:Vector3=u.vel
+			if loss>0.:
+				var across:=drift.slide(offset.normalized())
+				var sweep:=across.length()/offset.length()
+				drift-=across*loss*lerpf(.3,1.,smoothstep(.08,.20,sweep))
+			bit.mark=desired+drift*.095
 		if bit.mark!=null:
 			var spot:Vector3=bit.mark
 			g.fx._sprite(1,spot,11.,tint,5.,2.)
@@ -286,9 +294,15 @@ func tick(g,dt:float):
 		hold_time=minf(1.32,hold_time+dt)
 		age=minf(.39,age+dt)
 		var u=contacts[0]
-		if _live(u) and g.front.dot(g.pos.direction_to(g.aim(u)))>.947:
-			prism_focus=g.aim(u)
-			prism_axis=g.pos.direction_to(prism_focus)
+		if _live(u):
+			# Holding can steer the mark only while it stays in the cone.
+			# Recentering before release can pick it up again.
+			var point:Vector3=g.aim(u)
+			var axis:Vector3=g.pos.direction_to(point)
+			var loss:=Tracking.loss(u,g.front,point-g.pos,.947)
+			if g.front.dot(axis)>.947+.026*loss:
+				prism_focus=point
+				prism_axis=axis
 	else:
 		held=false
 		age+=dt

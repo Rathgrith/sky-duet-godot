@@ -5,6 +5,7 @@ var fired:=false
 var _drop_time:=0.
 var _heading:=Vector3.FORWARD
 var strikes:=0
+const Tracking=preload("res://magic/options/tracking.gd")
 const REACH:=5300.
 const NOVA:=.83
 const VORTEX:=645.
@@ -29,6 +30,7 @@ class Spirit:
 	var mark=null
 var spirits:Array[Spirit]=[]
 var _axis:=Vector3.ZERO
+var _committed:=false
 var _span:=0.
 var _ring:=Basis.IDENTITY
 
@@ -36,6 +38,7 @@ func clear():
 	spirits.clear()
 	_span=0.
 	fired=false
+	_committed=false
 	strikes=0
 
 func candidates(x,g)->Array:
@@ -135,7 +138,16 @@ func _hunt(x,g):
 			continue
 		var goal:Vector3=g.aim(s.unit)
 		var t:=clampf((x._age-s.born)/s.duration,0.,1.)
-		if t>=.49 and s.mark==null:s.mark=goal+s.unit.vel*(s.duration*.17)
+		if s.mark==null:
+			# A relay starts a new approach. Keep steering a receding
+			# contact, but let a crossing one force an early commitment.
+			var offset:=goal-s.from
+			var loss:=Tracking.loss(s.unit,-x._frame.z,offset,-.18 if s.relay else .36)
+			if t>=.49-.17*loss:
+				var ray:=offset.normalized()
+				var drift:Vector3=s.unit.vel
+				var away:=maxf(.0,drift.dot(ray))
+				s.mark=goal+(drift*.17+ray*away*(.17+.17*loss))*s.duration
 		var mark:Vector3=s.mark if s.mark!=null else goal
 		var next:=_path(s,x._frame,mark,t)
 		var end:bool=next.distance_to(goal)<=s.unit.radius+25.
@@ -155,13 +167,13 @@ func _hunt(x,g):
 			tip=tail
 		x._star(g.fx,next,scale*3.51,tint,1.,t*3.)
 		g.fx._sprite(1,next,scale*1.45,WHITE,0.,3.)
-		var size:=maxf(27.,g.pos.distance_to(goal)*.036)
+		var size:=maxf(27.,g.pos.distance_to(mark)*.036)
 		var a:float=s.phase+x._age*2.05
 		for j in 3:
 			var angle:=a+j*TAU/3.
-			x._rim(g.fx,goal,x._frame,size,angle,1.42,8,size*.029,Color(tint,.82))
+			x._rim(g.fx,mark,x._frame,size,angle,1.42,8,size*.029,Color(tint,.82))
 			var axis:=_ray(x._frame,angle)
-			x._gem(g.fx,goal+axis*size,axis*size*.19,_ray(x._frame,angle+PI*.5)*size*.12,tint,.96)
+			x._gem(g.fx,mark+axis*size,axis*size*.19,_ray(x._frame,angle+PI*.5)*size*.12,tint,.96)
 		if not end and t<1.:continue
 		if not end:
 			spirits.remove_at(i)
@@ -263,9 +275,13 @@ func _comet(x,g):
 	var t:float=x._age
 	if t<NOVA:
 		# Lock the beam to a point in the world before the final chime.
-		if t<.17 and x._live(x._seed):
-			_axis=(g.aim(x._seed)-x._center).normalized()
-			_ring=_facing(_axis)
+		if t<.17 and not _committed and x._live(x._seed):
+			var offset:Vector3=g.aim(x._seed)-x._center
+			var loss:=Tracking.loss(x._seed,-x._frame.z,offset,.64)
+			_committed=t>=.17-.125*loss
+			if not _committed:
+				_axis=offset.normalized()
+				_ring=_facing(_axis)
 		var k:=smoothstep(.0,NOVA,t)
 		var center:Vector3=x._center+_axis*118.
 		for i in 6:

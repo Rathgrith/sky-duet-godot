@@ -1,6 +1,7 @@
 extends RefCounted
 ## The four factory sky arts. Keep all motion in the sortie's existing
 ## projectile clock, with no callbacks, timers or detached scene objects.
+const Tracking=preload("res://magic/options/tracking.gd")
 const INK:=[Color(.073,.53,1.),Color(.09,1.,.54),Color(1.,.48,.049),Color(.71,.24,1.)]
 const IVORY:=Color(1.,.91,.78)
 const WIND:=[-1.,-.235,-.068,.068,.235,1.]
@@ -20,6 +21,8 @@ class Trace:
 	var frame:Basis
 	var flashed:=false
 	var bend_time:=.0
+	var bend_end:=.38
+	var bore:Vector3
 
 static func _enemy(u)->bool:
 	return u and u.alive and not u.offline and not u.retreat and not u.friend
@@ -47,6 +50,13 @@ static func enqueue(g,targets:Array):
 		# A snapshot, not a homing reference. World-space aim survives
 		# target cycling, banking, and the subject leaving the formation.
 		r.span=[.28+length*.00057,.93+length*.000137,CHARGE+.13+length*.000066,.16+length*.00039][mode]
+		if mode==0:
+			# Spend the opening bend on lead. A difficult shot keeps its
+			# radial prediction but cannot buy a full lateral correction.
+			r.bore=g.front
+			var loss:=Tracking.loss(u,r.bore,point-g.pos,.64)
+			drift-=drift.slide(-r.frame.z)*(.27*loss)
+			r.bend_end*=1.-loss
 		r.focus=point+drift*(delay+r.span)
 		if mode==3:
 			var breadth:=clampf(length*.085,51.,153.)
@@ -184,9 +194,13 @@ static func _flash(g,s,r:Trace):
 static func _star(g,s,r:Trace,t:float)->Vector3:
 	# Four separate blue arcs can bend slightly in their opening beat.
 	# Once the star finishes its bend it always passes the committed mark.
-	if t<=.38 and _enemy(s.who) and s.who.alert<=.0:
-		var drift:Vector3=g.aim(s.who)+s.who.vel*(r.span-s.age)
-		r.focus+= (drift-r.focus).limit_length(96.*r.span*maxf(.0,t-r.bend_time))
+	if t<=r.bend_end and s.who.alert<=.0:
+		var point:Vector3=g.aim(s.who)
+		var loss:=Tracking.loss(s.who,r.bore,point-r.origin,.64)
+		r.bend_end=minf(r.bend_end,.38*(1.-loss))
+		var drift:Vector3=point+s.who.vel*(r.span-s.age)
+		var dt:=r.span*maxf(.0,minf(t,r.bend_end)-r.bend_time)
+		r.focus+=(drift-r.focus).limit_length(96.*dt*(1.-loss))
 	r.bend_time=t
 	var bow:=minf(167.,r.origin.distance_to(r.focus)*.147)
 	var side:float=1. if r.slot%2 else -1.

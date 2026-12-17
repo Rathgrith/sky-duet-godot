@@ -94,7 +94,8 @@ func _enter(g,unit):
 	actor.name_="SUZAKU"
 	actor.guard=217.
 	actor.armor=actor.guard
-	actor.health=550.
+	var exercise:bool=g.host.practice or g.rival.practice or g.host.intel.flight.active
+	actor.health=550. if exercise else [620.,755.,970.][g.host.difficulty]
 	actor.hp=actor.health
 	actor.radius=26.
 	actor.value=2550

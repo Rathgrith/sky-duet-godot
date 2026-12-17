@@ -212,7 +212,10 @@ func _spawn(g,role:String,side:int,i:int):
 	u.aux=not ace
 	u.radius=27. if ace else 24.
 	u.value=3350 if ace else 780 if hunter else 510
-	u.hp=[540.,865.,1180.][g.host.difficulty] if ace else 158.
+	u.hp=158.
+	if ace:
+		var hulls:=[540.,865.,1180.] if g.host.intel.flight.active else [680.,1150.,1550.]
+		u.hp=hulls[g.host.difficulty]
 	u.health=u.hp
 	u.guard=[220.,315.,385.][g.host.difficulty] if ace else 0.
 	u.armor=u.guard

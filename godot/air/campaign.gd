@@ -105,6 +105,10 @@ func pack(g):
 			"pursuit": u.name_="JAMMER"
 			"split","pass":
 				if i: u.body.set_meta("sigil_kind","fan" if scene=="split" else "mirror")
+		# Apply only after the squadron's final tiered stats (Peregrine overrides GUARD).
+		if (elite or kind=="CROWN") and g.record_mode=="air" and not g.host.intel.flight.active:
+			u.health*=g.drill.ACE_HULL
+			u.hp=u.health
 		if not i: g.target=u
 	if scene=="split": launch(g)
 	if scene=="pass": cover(g,yaw)

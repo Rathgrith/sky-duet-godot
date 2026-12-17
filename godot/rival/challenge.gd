@@ -116,7 +116,7 @@ func _launch(g):
 	var p:=_point(g)
 	actor=g.new_unit("GUARD",p,slot,false,-1)
 	actor.name_=Sheet.IDS[slot]
-	actor.health=980.
+	actor.health=980. if practice else 980.*g.drill.ACE_HULL*g.drill.TIERS[g.host.difficulty]
 	actor.hp=actor.health
 	actor.armor=335.
 	actor.guard=actor.armor

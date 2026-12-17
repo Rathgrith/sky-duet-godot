@@ -2,6 +2,8 @@ extends RefCounted
 ## The four short encounters use the same weather, audio bank and actors
 ## as the campaign. They never visit or replace a campaign checkpoint.
 const M=preload("res://air/motion.gd")
+const TIERS:=[.78,1.,1.28]
+const ACE_HULL:=1.35
 const TASKS=["拦截高速符机","清除浮游结界","破坏四处结界枢纽","摧毁核心"]
 const SCENES=["sweep","gate","core","core"]
 const SCRIPT=[
@@ -38,7 +40,7 @@ func reward(g,u)->int:
 
 func tune(g,u,hp:float,guard:float):
 	# As in Battle.spawn / protect, apply the same tier to both layers.
-	var rate:float=[.78,1.,1.28][g.host.difficulty]
+	var rate:float=TIERS[g.host.difficulty]
 	u.hp=hp*rate
 	u.health=u.hp
 	u.armor=guard*rate

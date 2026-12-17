@@ -72,14 +72,38 @@ static func step(g,u,dt:float):
 	u.alert=f.duration_roll
 	f.rest=REST[rank]/tempo
 
+# Finite steering authority makes launch angle matter. Once the seeker
+# loses the target or the motor commits to its last line it cannot reacquire.
+static func standard(s,delta:Vector3,d:float,dt:float)->Vector3:
+	var axis:Vector3=s.v.normalized()
+	if s.cold or d<.001:return axis
+	var line:=delta/d
+	var released:bool=s.who.alert>0. and (s.seen or d<s.arcade_speed*.46)
+	var crossing:float=line.cross(s.who.vel).length()
+	var beam:=smoothstep(65.,235.,crossing)
+	var coast:float=s.arcade_speed*lerpf(.34,.402,beam)
+	if released or (s.age>.17 and axis.dot(line)<.73) or (s.age>.35 and d<coast):
+		s.cold=1.
+		s.left=minf(s.left,1.1)
+		return axis
+	var lead:=minf(.5,d/s.arcade_speed)*lerpf(.94,.82,beam)
+	var aim:Vector3=(delta+s.who.vel*lead).normalized()
+	var error:=axis.angle_to(aim)
+	if error<.00001:return axis
+	var rate:=lerpf(2.27,1.38,smoothstep(.15,.5,s.age))
+	var gain:=3. if s.age<.172 else 6.1
+	var turn:=minf(error*(1.-exp(-gain*dt)),rate*dt)
+	return axis.rotated(axis.cross(aim).normalized(),turn)
+
 # Original airborne projectiles commit to their last path for the final
 # fraction of a second. A missed pass never turns around for another try.
 static func advance(s,delta:Vector3,d:float,dt:float):
 	var direction:Vector3=s.v.normalized()
-	if not s.cold:
-		var released:bool=s.who.alert>0. and s.special_id<0 and (s.seen or d<s.arcade_speed*.46)
+	if s.special_id<0:
+		direction=standard(s,delta,d,dt)
+	elif not s.cold:
 		var drift:=.16 if s.special_id==3 else .23 if s.special_id==2 else .328
-		if released or s.age>.35 and d<s.arcade_speed*drift:
+		if s.age>.35 and d<s.arcade_speed*drift:
 			s.cold=1.
 			s.left=minf(s.left,1.1)
 		else:

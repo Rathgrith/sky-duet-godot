@@ -33,8 +33,9 @@ func _launch(g):
 	ace.value=2550
 	ace.guard=214.
 	ace.armor=ace.guard
-	ace.hp=650.
-	ace.health=ace.hp
+	var exercise:bool=g.host.practice or g.rival.practice or g.host.intel.flight.active
+	ace.health=650. if exercise else [745.,950.,1200.][g.host.difficulty]
+	ace.hp=ace.health
 	ace.radius=25.
 	ace.cued=true
 	ace.delay=4.8
